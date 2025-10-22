@@ -1,0 +1,225 @@
+/* 搜索栏样式 */
+.search-bar {
+  margin-bottom: 30rpx;
+}
+
+.search-input {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 50rpx;
+  padding: 20rpx 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.search-input icon {
+  margin-right: 20rpx;
+}
+
+.search-input input {
+  flex: 1;
+  font-size: 28rpx;
+}
+
+/* 统计卡片样式 */
+.stats-section {
+  margin-bottom: 30rpx;
+}
+
+.stats-card {
+  display: flex;
+  padding: 30rpx;
+}
+
+.stats-item {
+  flex: 1;
+  text-align: center;
+}
+
+.stats-number {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  line-height: 1.2;
+}
+
+.stats-label {
+  font-size: 24rpx;
+  color: #666;
+  margin-top: 8rpx;
+}
+
+/* 快捷操作样式 */
+.quick-actions {
+  margin-bottom: 30rpx;
+}
+
+.action-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.action-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.action-item {
+  flex: 0 0 calc(25% - 15rpx);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx 20rpx;
+  background: white;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.action-icon {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16rpx;
+}
+
+.add-icon {
+  background: linear-gradient(45deg, #007aff, #0051d5);
+}
+
+.list-icon {
+  background: linear-gradient(45deg, #34c759, #28a745);
+}
+
+.stats-icon {
+  background: linear-gradient(45deg, #ff9500, #ff7b00);
+}
+
+.settings-icon {
+  background: linear-gradient(45deg, #666, #444);
+}
+
+.action-item text {
+  font-size: 24rpx;
+  color: #333;
+  text-align: center;
+}
+
+/* 最新房源样式 */
+.recent-properties {
+  margin-bottom: 30rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.section-more {
+  font-size: 26rpx;
+  color: #007aff;
+}
+
+/* 房源卡片样式 */
+.property-card {
+  display: flex;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.property-image {
+  position: relative;
+  width: 200rpx;
+  height: 150rpx;
+  margin-right: 20rpx;
+}
+
+.property-image image {
+  width: 100%;
+  height: 100%;
+  border-radius: 8rpx;
+}
+
+.property-status {
+  position: absolute;
+  top: 10rpx;
+  right: 10rpx;
+  padding: 6rpx 12rpx;
+  border-radius: 6rpx;
+  font-size: 20rpx;
+  color: white;
+}
+
+.status-可租 {
+  background-color: #34c759;
+}
+
+.status-已租 {
+  background-color: #ff9500;
+}
+
+.status-维护中 {
+  background-color: #ff3b30;
+}
+
+.property-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.property-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.property-location {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.property-location icon {
+  margin-right: 8rpx;
+}
+
+.property-location text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.property-details {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 8rpx;
+}
+
+.detail-item {
+  font-size: 24rpx;
+  color: #666;
+  margin-right: 20rpx;
+}
+
+.property-price {
+  display: flex;
+  align-items: baseline;
+}

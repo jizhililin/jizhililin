@@ -1,0 +1,110 @@
+<view class="page" wx:if="{{property}}">
+  <!-- 图片轮播 -->
+  <view class="image-section">
+    <swiper class="property-swiper" indicator-dots="true" indicator-color="#ffffff66" indicator-active-color="#ffffff" autoplay="true" interval="3000" duration="500">
+      <swiper-item wx:for="{{property.images}}" wx:key="index">
+        <image src="{{item}}" mode="aspectFill" class="swiper-image" bindtap="previewImage" data-src="{{item}}"></image>
+      </swiper-item>
+    </swiper>
+    <view class="property-status status-{{property.status}}">{{property.status}}</view>
+    <view class="image-count">{{property.images.length}} 张图片</view>
+  </view>
+
+  <!-- 基本信息 -->
+  <view class="basic-info card">
+    <view class="info-header">
+      <view class="property-title">{{property.title}}</view>
+      <view class="property-price">
+        <text class="price">¥{{property.price}}</text>
+        <text class="price-unit">/月</text>
+      </view>
+    </view>
+    
+    <view class="property-location">
+      <icon type="location" size="14" color="#999"></icon>
+      <text>{{property.location}}</text>
+    </view>
+
+    <view class="property-tags">
+      <text class="tag">{{property.type}}</text>
+      <text class="tag">{{property.area}}㎡</text>
+      <text class="tag">{{property.orientation}}</text>
+      <text class="tag">{{property.floor}}层</text>
+    </view>
+  </view>
+
+  <!-- 详细信息 -->
+  <view class="detail-info card">
+    <view class="section-title">房源详情</view>
+    <view class="detail-grid">
+      <view class="detail-item">
+        <view class="detail-label">房源类型</view>
+        <view class="detail-value">{{property.type}}</view>
+      </view>
+      <view class="detail-item">
+        <view class="detail-label">建筑面积</view>
+        <view class="detail-value">{{property.area}}㎡</view>
+      </view>
+      <view class="detail-item">
+        <view class="detail-label">房源朝向</view>
+        <view class="detail-value">{{property.orientation}}</view>
+      </view>
+      <view class="detail-item">
+        <view class="detail-label">所在楼层</view>
+        <view class="detail-value">{{property.floor}}</view>
+      </view>
+      <view class="detail-item">
+        <view class="detail-label">租赁状态</view>
+        <view class="detail-value status-text status-{{property.status}}">{{property.status}}</view>
+      </view>
+      <view class="detail-item">
+        <view class="detail-label">发布时间</view>
+        <view class="detail-value">{{property.publishTime}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 房源描述 -->
+  <view class="description-section card">
+    <view class="section-title">房源描述</view>
+    <view class="description-text">{{property.description}}</view>
+  </view>
+
+  <!-- 配套设施 -->
+  <view class="facilities-section card">
+    <view class="section-title">配套设施</view>
+    <view class="facilities-grid">
+      <view class="facility-item" wx:for="{{property.facilities}}" wx:key="index">
+        <icon type="success" size="16" color="#34c759"></icon>
+        <text>{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 联系信息 -->
+  <view class="contact-section card">
+    <view class="section-title">联系方式</view>
+    <view class="contact-info">
+      <view class="contact-item">
+        <icon type="contact" size="16" color="#007aff"></icon>
+        <text>{{property.contact}}</text>
+        <button class="btn-secondary" size="mini" bindtap="makePhoneCall">拨打</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-section">
+    <button class="btn-secondary flex-1" bindtap="editProperty">编辑房源</button>
+    <button class="btn-primary flex-1" bindtap="shareProperty">分享房源</button>
+  </view>
+
+  <!-- 底部导航栏占位 -->
+  <view class="bottom-placeholder"></view>
+</view>
+
+<!-- 加载状态 -->
+<view wx:else class="loading-state">
+  <icon type="loading" size="32" color="#999"></icon>
+  <text>加载中...</text>
+</view>

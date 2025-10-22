@@ -1,0 +1,131 @@
+<view class="page">
+  <!-- 搜索和筛选 -->
+  <view class="search-filter-section">
+    <view class="search-bar">
+      <view class="search-input">
+        <icon type="search" size="16" color="#999"></icon>
+        <input placeholder="搜索房源" bindinput="onSearchInput" value="{{searchKeyword}}" />
+      </view>
+    </view>
+    
+    <view class="filter-bar">
+      <scroll-view class="filter-scroll" scroll-x="true">
+        <view class="filter-item {{filterType === 'all' ? 'active' : ''}}" bindtap="onFilterChange" data-type="all">
+          全部
+        </view>
+        <view class="filter-item {{filterType === '可租' ? 'active' : ''}}" bindtap="onFilterChange" data-type="可租">
+          可租
+        </view>
+        <view class="filter-item {{filterType === '已租' ? 'active' : ''}}" bindtap="onFilterChange" data-type="已租">
+          已租
+        </view>
+        <view class="filter-item {{filterType === '维护中' ? 'active' : ''}}" bindtap="onFilterChange" data-type="维护中">
+          维护中
+        </view>
+      </scroll-view>
+      <view class="sort-button" bindtap="showSortOptions">
+        <text>{{sortText}}</text>
+        <icon type="down" size="12" color="#666"></icon>
+      </view>
+    </view>
+  </view>
+
+  <!-- 房源列表 -->
+  <view class="property-list">
+    <view class="list-header">
+      <text>共找到 {{filteredProperties.length}} 套房源</text>
+      <view class="view-toggle">
+        <icon type="{{viewMode === 'list' ? 'bullet_list' : 'grid'}}" size="16" bindtap="toggleViewMode"></icon>
+      </view>
+    </view>
+
+    <!-- 列表视图 -->
+    <view wx:if="{{viewMode === 'list'}}">
+      <view class="property-card card" wx:for="{{filteredProperties}}" wx:key="id" bindtap="navigateToDetail" data-id="{{item.id}}">
+        <view class="property-image">
+          <image src="{{item.images[0]}}" mode="aspectFill"></image>
+          <view class="property-status status-{{item.status}}">{{item.status}}</view>
+        </view>
+        <view class="property-info">
+          <view class="property-header">
+            <view class="property-title">{{item.title}}</view>
+            <view class="property-actions">
+              <icon type="edit" size="16" color="#007aff" bindtap="editProperty" data-id="{{item.id}}"></icon>
+            </view>
+          </view>
+          <view class="property-location">
+            <icon type="location" size="12" color="#999"></icon>
+            <text>{{item.location}}</text>
+          </view>
+          <view class="property-details">
+            <view class="detail-row">
+              <text class="detail-label">面积：</text>
+              <text class="detail-value">{{item.area}}㎡</text>
+            </view>
+            <view class="detail-row">
+              <text class="detail-label">朝向：</text>
+              <text class="detail-value">{{item.orientation}}</text>
+            </view>
+            <view class="detail-row">
+              <text class="detail-label">楼层：</text>
+              <text class="detail-value">{{item.floor}}</text>
+            </view>
+          </view>
+          <view class="property-footer">
+            <view class="property-price">
+              <text class="price">¥{{item.price}}</text>
+              <text class="price-unit">/月</text>
+            </view>
+            <view class="publish-time">{{item.publishTime}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 网格视图 -->
+    <view wx:if="{{viewMode === 'grid'}}" class="grid-container">
+      <view class="property-grid-card" wx:for="{{filteredProperties}}" wx:key="id" bindtap="navigateToDetail" data-id="{{item.id}}">
+        <view class="grid-image">
+          <image src="{{item.images[0]}}" mode="aspectFill"></image>
+          <view class="property-status status-{{item.status}}">{{item.status}}</view>
+        </view>
+        <view class="grid-info">
+          <view class="grid-title">{{item.title}}</view>
+          <view class="grid-location">{{item.location}}</view>
+          <view class="grid-details">{{item.area}}㎡ · {{item.orientation}}</view>
+          <view class="grid-price">¥{{item.price}}/月</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{filteredProperties.length === 0}}" class="empty-state">
+      <icon type="info" size="40" color="#ccc"></icon>
+      <text>暂无房源数据</text>
+      <button class="btn-primary" bindtap="navigateToAdd">添加房源</button>
+    </view>
+  </view>
+
+  <!-- 悬浮添加按钮 -->
+  <view class="fab" bindtap="navigateToAdd">
+    <icon type="plus" size="20" color="white"></icon>
+  </view>
+
+  <!-- 排序选项弹窗 -->
+  <view class="sort-modal {{showSortModal ? 'show' : ''}}" bindtap="hideSortOptions">
+    <view class="sort-content" catchtap="preventClose">
+      <view class="sort-title">排序方式</view>
+      <view class="sort-options">
+        <view class="sort-option {{sortBy === 'publishTime' ? 'active' : ''}}" bindtap="changeSortBy" data-sort="publishTime">
+          按发布时间
+        </view>
+        <view class="sort-option {{sortBy === 'price' ? 'active' : ''}}" bindtap="changeSortBy" data-sort="price">
+          按价格
+        </view>
+        <view class="sort-option {{sortBy === 'area' ? 'active' : ''}}" bindtap="changeSortBy" data-sort="area">
+          按面积
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

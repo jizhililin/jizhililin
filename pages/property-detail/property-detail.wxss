@@ -1,0 +1,261 @@
+/* 图片区域 */
+.image-section {
+  position: relative;
+  height: 500rpx;
+}
+
+.property-swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.swiper-image {
+  width: 100%;
+  height: 100%;
+}
+
+.property-status {
+  position: absolute;
+  top: 30rpx;
+  right: 30rpx;
+  padding: 12rpx 20rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  color: white;
+  z-index: 10;
+}
+
+.status-可租 {
+  background-color: #34c759;
+}
+
+.status-已租 {
+  background-color: #ff9500;
+}
+
+.status-维护中 {
+  background-color: #ff3b30;
+}
+
+.image-count {
+  position: absolute;
+  bottom: 30rpx;
+  right: 30rpx;
+  padding: 8rpx 16rpx;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+}
+
+/* 基本信息 */
+.basic-info {
+  padding: 30rpx;
+}
+
+.info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.property-title {
+  flex: 1;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 20rpx;
+}
+
+.property-price {
+  display: flex;
+  align-items: baseline;
+}
+
+.property-location {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.property-location icon {
+  margin-right: 12rpx;
+}
+
+.property-location text {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.property-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+/* 详细信息 */
+.detail-info {
+  padding: 30rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 24rpx;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24rpx;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}
+
+.detail-value {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.status-text.status-可租 {
+  color: #34c759;
+}
+
+.status-text.status-已租 {
+  color: #ff9500;
+}
+
+.status-text.status-维护中 {
+  color: #ff3b30;
+}
+
+/* 房源描述 */
+.description-section {
+  padding: 30rpx;
+}
+
+.description-text {
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: #666;
+}
+
+/* 配套设施 */
+.facilities-section {
+  padding: 30rpx;
+}
+
+.facilities-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+
+.facility-item {
+  display: flex;
+  align-items: center;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.facility-item icon {
+  margin-right: 12rpx;
+}
+
+/* 联系信息 */
+.contact-section {
+  padding: 30rpx;
+}
+
+.contact-info {
+  margin-top: 20rpx;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+}
+
+.contact-item icon {
+  margin-right: 16rpx;
+}
+
+.contact-item text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 操作按钮 */
+.action-section {
+  display: flex;
+  gap: 20rpx;
+  padding: 30rpx;
+  background: white;
+  position: sticky;
+  bottom: 0;
+  box-shadow: 0 -2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+/* 底部占位 */
+.bottom-placeholder {
+  height: 40rpx;
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  color: #999;
+}
+
+.loading-state icon {
+  margin-bottom: 20rpx;
+}
+
+.loading-state text {
+  font-size: 28rpx;
+}
+
+/* 响应式调整 */
+@media (max-width: 750rpx) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .facilities-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .info-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .property-title {
+    margin-right: 0;
+    margin-bottom: 16rpx;
+  }
+}

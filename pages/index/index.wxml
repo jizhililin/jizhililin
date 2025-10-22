@@ -1,0 +1,95 @@
+<view class="page">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input">
+      <icon type="search" size="16" color="#999"></icon>
+      <input placeholder="搜索房源位置或关键词" bindinput="onSearchInput" value="{{searchKeyword}}" />
+    </view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-section">
+    <view class="stats-card card">
+      <view class="stats-item">
+        <view class="stats-number">{{totalProperties}}</view>
+        <view class="stats-label">总房源</view>
+      </view>
+      <view class="stats-item">
+        <view class="stats-number text-success">{{availableProperties}}</view>
+        <view class="stats-label">可租</view>
+      </view>
+      <view class="stats-item">
+        <view class="stats-number text-warning">{{rentedProperties}}</view>
+        <view class="stats-label">已租</view>
+      </view>
+      <view class="stats-item">
+        <view class="stats-number text-danger">{{maintenanceProperties}}</view>
+        <view class="stats-label">维护中</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="quick-actions">
+    <view class="action-title">快捷操作</view>
+    <view class="action-grid">
+      <view class="action-item" bindtap="navigateToAdd">
+        <view class="action-icon add-icon">
+          <icon type="plus" size="20" color="white"></icon>
+        </view>
+        <text>添加房源</text>
+      </view>
+      <view class="action-item" bindtap="navigateToList">
+        <view class="action-icon list-icon">
+          <icon type="bullet_list" size="20" color="white"></icon>
+        </view>
+        <text>房源列表</text>
+      </view>
+      <view class="action-item" bindtap="showStatistics">
+        <view class="action-icon stats-icon">
+          <icon type="info" size="20" color="white"></icon>
+        </view>
+        <text>数据统计</text>
+      </view>
+      <view class="action-item" bindtap="showSettings">
+        <view class="action-icon settings-icon">
+          <icon type="settings" size="20" color="white"></icon>
+        </view>
+        <text>设置</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最新房源 -->
+  <view class="recent-properties">
+    <view class="section-header">
+      <text class="section-title">最新房源</text>
+      <text class="section-more" bindtap="navigateToList">查看更多</text>
+    </view>
+    
+    <view class="property-list">
+      <view class="property-card card" wx:for="{{recentProperties}}" wx:key="id" bindtap="navigateToDetail" data-id="{{item.id}}">
+        <view class="property-image">
+          <image src="{{item.images[0]}}" mode="aspectFill"></image>
+          <view class="property-status status-{{item.status}}">{{item.status}}</view>
+        </view>
+        <view class="property-info">
+          <view class="property-title">{{item.title}}</view>
+          <view class="property-location">
+            <icon type="location" size="12" color="#999"></icon>
+            <text>{{item.location}}</text>
+          </view>
+          <view class="property-details">
+            <text class="detail-item">{{item.area}}㎡</text>
+            <text class="detail-item">{{item.orientation}}</text>
+            <text class="detail-item">{{item.floor}}层</text>
+          </view>
+          <view class="property-price">
+            <text class="price">¥{{item.price}}</text>
+            <text class="price-unit">/月</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

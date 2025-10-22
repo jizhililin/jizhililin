@@ -1,0 +1,364 @@
+/* 搜索筛选区域 */
+.search-filter-section {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #f5f5f5;
+  padding-bottom: 20rpx;
+}
+
+.search-bar {
+  margin-bottom: 20rpx;
+}
+
+.search-input {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 50rpx;
+  padding: 20rpx 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.search-input icon {
+  margin-right: 20rpx;
+}
+
+.search-input input {
+  flex: 1;
+  font-size: 28rpx;
+}
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+}
+
+.filter-scroll {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.filter-item {
+  display: inline-block;
+  padding: 16rpx 24rpx;
+  margin-right: 20rpx;
+  background: white;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  color: #666;
+  transition: all 0.3s;
+}
+
+.filter-item.active {
+  background: #007aff;
+  color: white;
+}
+
+.sort-button {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background: white;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  color: #666;
+  margin-left: 20rpx;
+}
+
+.sort-button icon {
+  margin-left: 8rpx;
+}
+
+/* 列表头部 */
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.view-toggle {
+  padding: 16rpx;
+  background: white;
+  border-radius: 8rpx;
+}
+
+/* 列表视图样式 */
+.property-card {
+  display: flex;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.property-image {
+  position: relative;
+  width: 220rpx;
+  height: 160rpx;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.property-image image {
+  width: 100%;
+  height: 100%;
+  border-radius: 8rpx;
+}
+
+.property-status {
+  position: absolute;
+  top: 12rpx;
+  right: 12rpx;
+  padding: 8rpx 12rpx;
+  border-radius: 6rpx;
+  font-size: 20rpx;
+  color: white;
+}
+
+.status-可租 {
+  background-color: #34c759;
+}
+
+.status-已租 {
+  background-color: #ff9500;
+}
+
+.status-维护中 {
+  background-color: #ff3b30;
+}
+
+.property-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.property-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12rpx;
+}
+
+.property-title {
+  flex: 1;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.property-actions {
+  padding-left: 20rpx;
+}
+
+.property-location {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.property-location icon {
+  margin-right: 8rpx;
+}
+
+.property-location text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.property-details {
+  margin-bottom: 12rpx;
+}
+
+.detail-row {
+  display: flex;
+  margin-bottom: 6rpx;
+  font-size: 24rpx;
+}
+
+.detail-label {
+  color: #999;
+  width: 80rpx;
+}
+
+.detail-value {
+  color: #666;
+}
+
+.property-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.property-price {
+  display: flex;
+  align-items: baseline;
+}
+
+.publish-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+/* 网格视图样式 */
+.grid-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.property-grid-card {
+  width: calc(50% - 10rpx);
+  background: white;
+  border-radius: 12rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.grid-image {
+  position: relative;
+  width: 100%;
+  height: 200rpx;
+}
+
+.grid-image image {
+  width: 100%;
+  height: 100%;
+}
+
+.grid-info {
+  padding: 20rpx;
+}
+
+.grid-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.grid-location {
+  font-size: 22rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.grid-details {
+  font-size: 22rpx;
+  color: #999;
+  margin-bottom: 12rpx;
+}
+
+.grid-price {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #ff3b30;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 40rpx;
+  color: #999;
+}
+
+.empty-state icon {
+  margin-bottom: 20rpx;
+}
+
+.empty-state text {
+  font-size: 28rpx;
+  margin-bottom: 40rpx;
+}
+
+/* 悬浮添加按钮 */
+.fab {
+  position: fixed;
+  right: 40rpx;
+  bottom: 100rpx;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #007aff, #0051d5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 16rpx rgba(0, 122, 255, 0.4);
+  z-index: 1000;
+}
+
+/* 排序弹窗 */
+.sort-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+}
+
+.sort-modal.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sort-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: white;
+  border-radius: 20rpx 20rpx 0 0;
+  padding: 40rpx;
+  transform: translateY(100%);
+  transition: transform 0.3s;
+}
+
+.sort-modal.show .sort-content {
+  transform: translateY(0);
+}
+
+.sort-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.sort-options {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.sort-option {
+  padding: 24rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #333;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.sort-option.active {
+  background: #007aff;
+  color: white;
+}
