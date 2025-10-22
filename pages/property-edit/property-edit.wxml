@@ -1,0 +1,125 @@
+<view class="page">
+  <form bindsubmit="onSubmit" wx:if="{{property}}">
+    <!-- 房源图片 -->
+    <view class="form-section card">
+      <view class="section-title">房源图片</view>
+      <view class="image-upload-area">
+        <view class="uploaded-images">
+          <view class="image-item" wx:for="{{images}}" wx:key="index">
+            <image src="{{item}}" mode="aspectFill"></image>
+            <view class="image-delete" bindtap="deleteImage" data-index="{{index}}">
+              <icon type="cancel" size="16" color="white"></icon>
+            </view>
+          </view>
+          <view class="upload-button" wx:if="{{images.length < 9}}" bindtap="chooseImage">
+            <icon type="plus" size="32" color="#ccc"></icon>
+            <text>添加图片</text>
+            <text class="upload-tip">{{images.length}}/9</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="form-section card">
+      <view class="section-title">基本信息</view>
+      
+      <view class="form-item">
+        <view class="form-label">房源标题</view>
+        <input class="form-input" name="title" placeholder="请输入房源标题" value="{{formData.title}}" bindinput="onInputChange" data-field="title" maxlength="30" />
+      </view>
+      
+      <view class="form-item">
+        <view class="form-label">房源位置</view>
+        <input class="form-input" name="location" placeholder="请输入详细地址" value="{{formData.location}}" bindinput="onInputChange" data-field="location" />
+        <view class="location-button" bindtap="chooseLocation">
+          <icon type="location" size="16" color="#007aff"></icon>
+          <text>定位</text>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">租金 (元/月)</view>
+        <input class="form-input" name="price" type="number" placeholder="请输入月租金" value="{{formData.price}}" bindinput="onInputChange" data-field="price" />
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">房源状态</view>
+        <picker name="status" mode="selector" range="{{statusOptions}}" value="{{statusIndex}}" bindchange="onPickerChange" data-field="status">
+          <view class="picker-value">{{statusOptions[statusIndex] || '请选择状态'}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 房源详情 -->
+    <view class="form-section card">
+      <view class="section-title">房源详情</view>
+      
+      <view class="form-item">
+        <view class="form-label">房源类型</view>
+        <picker name="type" mode="selector" range="{{typeOptions}}" value="{{typeIndex}}" bindchange="onPickerChange" data-field="type">
+          <view class="picker-value">{{typeOptions[typeIndex] || '请选择房源类型'}}</view>
+        </picker>
+      </view>
+      
+      <view class="form-item">
+        <view class="form-label">建筑面积 (㎡)</view>
+        <input class="form-input" name="area" type="number" placeholder="请输入建筑面积" value="{{formData.area}}" bindinput="onInputChange" data-field="area" />
+      </view>
+      
+      <view class="form-item">
+        <view class="form-label">房源朝向</view>
+        <picker name="orientation" mode="selector" range="{{orientationOptions}}" value="{{orientationIndex}}" bindchange="onPickerChange" data-field="orientation">
+          <view class="picker-value">{{orientationOptions[orientationIndex] || '请选择朝向'}}</view>
+        </picker>
+      </view>
+      
+      <view class="form-item">
+        <view class="form-label">所在楼层</view>
+        <input class="form-input" name="floor" placeholder="如：15/20" value="{{formData.floor}}" bindinput="onInputChange" data-field="floor" />
+      </view>
+    </view>
+
+    <!-- 配套设施 -->
+    <view class="form-section card">
+      <view class="section-title">配套设施</view>
+      <view class="facilities-grid">
+        <view class="facility-option {{item.selected ? 'selected' : ''}}" wx:for="{{facilityOptions}}" wx:key="name" bindtap="toggleFacility" data-name="{{item.name}}">
+          <icon type="{{item.selected ? 'success' : 'circle'}}" size="16" color="{{item.selected ? '#007aff' : '#ccc'}}"></icon>
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 房源描述 -->
+    <view class="form-section card">
+      <view class="section-title">房源描述</view>
+      <textarea class="form-textarea" name="description" placeholder="请详细描述房源情况，如装修、家具、周边环境等..." value="{{formData.description}}" bindinput="onInputChange" data-field="description" maxlength="200" auto-height />
+      <view class="text-count">{{formData.description.length || 0}}/200</view>
+    </view>
+
+    <!-- 联系方式 -->
+    <view class="form-section card">
+      <view class="section-title">联系方式</view>
+      <view class="form-item">
+        <view class="form-label">联系人</view>
+        <input class="form-input" name="contact" placeholder="请输入联系方式" value="{{formData.contact}}" bindinput="onInputChange" data-field="contact" />
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-section">
+      <button class="btn-danger" bindtap="deleteProperty">删除房源</button>
+      <button class="btn-primary" form-type="submit">保存修改</button>
+    </view>
+  </form>
+
+  <!-- 加载状态 -->
+  <view wx:else class="loading-state">
+    <icon type="loading" size="32" color="#999"></icon>
+    <text>加载中...</text>
+  </view>
+
+  <!-- 底部占位 -->
+  <view class="bottom-placeholder"></view>
+</view>

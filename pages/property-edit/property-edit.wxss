@@ -1,0 +1,47 @@
+/* 继承添加页面的样式 */
+@import "../property-add/property-add.wxss";
+
+/* 编辑页面特有样式 */
+.action-section {
+  display: flex;
+  gap: 20rpx;
+  padding: 30rpx;
+  background: white;
+  position: sticky;
+  bottom: 0;
+  box-shadow: 0 -2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.action-section button {
+  flex: 1;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+}
+
+.btn-danger {
+  background-color: #ff3b30;
+  color: white;
+  border: none;
+}
+
+.btn-danger:active {
+  background-color: #d70015;
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  color: #999;
+}
+
+.loading-state icon {
+  margin-bottom: 20rpx;
+}
+
+.loading-state text {
+  font-size: 28rpx;
+}
